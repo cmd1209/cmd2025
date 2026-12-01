@@ -82,7 +82,8 @@
 
 .hex-area-cards{
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--size-xs);
     margin-inline: auto;
     overflow: hidden;
@@ -92,22 +93,28 @@
   grid-column: span 2;
   width: 100%;
   max-width: 100%;
-  padding: var(--size-xl) var(--size-lg);
+  min-width: 0;
+  min-height: 0;
+  align-self: start;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  aspect-ratio: cos(30deg);
+  /* A regular point-up hexagon: width / height = sqrt(3) / 2. */
+  aspect-ratio: 0.8660254 / 1;
   clip-path: polygon(-50% 50%,50% 100%,150% 50%,50% 0);
 }
 
 .hex-area-card-content{
+  /* Keep labels inside the middle band without affecting the shape's height. */
+  position: absolute;
+  inset: 25% 8%;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 100%;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .hex-area-card-01{
@@ -129,8 +136,8 @@
     margin-bottom: var(--size-xl);
   }
 
-  .areas-section .hex-area-card {
-    padding: var(--size-lg) var(--size-md);
+  .areas-section .hex-area-card h5 {
+    font-size: clamp(0.875rem, 4vw, var(--font-size-md));
   }
 
   .areas-section .hex-area-card-02,
