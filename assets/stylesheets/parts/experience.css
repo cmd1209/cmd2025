@@ -86,7 +86,8 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--size-xs);
     margin-inline: auto;
-    overflow: hidden;
+    overflow: visible;
+    max-width: 600px;
 }
 
 .hex-area-card{
